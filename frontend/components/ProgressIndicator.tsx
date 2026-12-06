@@ -15,7 +15,7 @@ export function ProgressIndicator({ currentStep, totalSteps }: Props) {
           width={i + 1 === currentStep ? 24 : 8}
           height={8}
           borderRadius={4}
-          backgroundColor={i + 1 <= currentStep ? '$signal' : '$borderSubtle'}
+          backgroundColor={i + 1 <= currentStep ? '$ink' : '$borderDefault'}
         />
       ))}
     </XStack>

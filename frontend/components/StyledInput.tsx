@@ -3,16 +3,16 @@ import { Input, styled, GetProps } from 'tamagui';
 
 const BaseInput = styled(Input, {
   backgroundColor: '$bgInput',
-  borderColor: '$borderSubtle',
-  borderWidth: 1,
-  borderRadius: '$3',
+  borderColor: '$borderStrong',
+  borderWidth: 2,
+  borderRadius: '$4',
   height: 56,
   color: '$textPrimary',
   paddingHorizontal: '$4',
 
   focusStyle: {
-    borderColor: '$signal',
-    backgroundColor: '$bgCard',
+    borderColor: '$ink',
+    backgroundColor: '$bgInput',
   },
 });
 

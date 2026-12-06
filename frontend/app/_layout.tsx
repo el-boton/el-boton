@@ -236,7 +236,7 @@ function RootLayoutNav() {
 
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(onboarding)" />
@@ -278,8 +278,8 @@ export default function RootLayout() {
   }
 
   return (
-    <TamaguiProvider config={config} defaultTheme="dark">
-      <Theme name="dark">
+    <TamaguiProvider config={config} defaultTheme="light">
+      <Theme name="light">
         <AuthProvider>
           <RootLayoutNav />
         </AuthProvider>
