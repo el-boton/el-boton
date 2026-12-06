@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Botón Style Guide</title>
+<meta name="description" content="The new El Botón look: lavender canvas, deep plum writing, orchid buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE0FF;--ink:#330252;--btn:#F1B8FF;--surface:#F7F1FF;--soft:#6B4A85;--line:#CDB4EA;--hover:#E79BF7;--press:#DB82EE;--link:#5B1A8A;--ok:#1F6B3A;--err:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,.pop{font-family:Poppins,system-ui,sans-serif}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Poppins}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--btn);border:2px solid var(--bg)}
+.btn{font:600 16px Poppins;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:12px;border:2px solid var(--ink);background:var(--btn);color:var(--ink);box-shadow:0 4px 0 var(--ink);text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s,background .08s}
+.btn:hover{background:var(--hover);transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{background:var(--press);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.btn.sec{background:transparent;box-shadow:none}.btn.sec:hover{background:rgba(51,2,82,.08);transform:none;box-shadow:none}
+.btn.dark{background:var(--ink);color:var(--bg);box-shadow:0 4px 0 var(--btn)}
+.btn.err{background:var(--err);color:#fff}
+.btn.dis{background:#E3D6F5;color:var(--soft);border-color:var(--line);box-shadow:none;pointer-events:none}
+header .btn{padding:8px 16px;font-size:14px;box-shadow:0 3px 0 #000}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.kicker{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 16px}
+.lede{font-size:19px;color:var(--soft);max-width:540px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:6px 0 8px}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:22px}
+.grid{display:grid;gap:20px}.grid>*{min-width:0}.tabs{max-width:100%}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.sw{border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.sw .c{height:150px;padding:18px;display:flex;align-items:flex-end;font:700 20px Poppins}
+.sw .m{background:#fff;padding:12px 18px;font-size:14px;border-top:2px solid var(--ink)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.label{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.input{width:100%;background:#fff;border:2px solid var(--soft);border-radius:12px;padding:12px 14px;font:16px Inter;color:var(--ink);min-height:48px}
+.input:focus{border-color:var(--ink);box-shadow:0 0 0 4px var(--btn);outline:none}
+.badge{display:inline-block;font:600 12px Inter;padding:4px 10px;border-radius:99px;border:1.5px solid var(--ink);background:var(--btn)}
+.badge.ok{background:#D6F0DF;border-color:var(--ok);color:#14502A}.badge.er{background:#FBDAD7;border-color:var(--err);color:#8C1B15}
+.tabs{display:inline-flex;gap:6px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:5px}
+.tab{padding:8px 16px;border-radius:9px;font-weight:600;color:var(--soft);cursor:pointer;border:2px solid transparent}
+.tab.on{background:var(--btn);color:var(--ink);border-color:var(--ink)}
+/* phone mock */
+.phone{width:290px;margin:0 auto;border:3px solid var(--ink);border-radius:38px;background:var(--bg);padding:14px 0 0;overflow:hidden;box-shadow:0 18px 40px rgba(51,2,82,.22)}
+.phone .top{text-align:center;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.stage{height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.panic{width:170px;height:170px;border-radius:50%;background:linear-gradient(#F1B8FF,#E79BF7);border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(51,2,82,.3);font:800 32px Poppins;letter-spacing:6px;cursor:pointer;user-select:none;transition:transform .12s;color:var(--ink)}
+.panic small{font:600 10px Inter;letter-spacing:2px;margin-top:2px}
+.panic:active{transform:scale(.95)}
+.stage p{font:600 15px Inter;color:var(--soft)}
+.bar{display:flex;justify-content:space-around;background:var(--surface);border-top:2px solid var(--ink);padding:10px 4px 16px;font:600 9px Inter;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.pill{width:46px;height:30px;border-radius:99px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center}
+.pill.on{background:var(--btn);border:2px solid var(--ink)}
+.dl{background:var(--ink);color:var(--bg);border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 6px 0 var(--btn)}
+.dl h2{margin:0 0 6px}.dl p{color:#D9C7F2;max-width:520px}
+footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
+@media(max-width:820px){.tab{padding:8px 11px}.card{padding:18px}.hero .wrap,.g2,.g3{grid-template-columns:1fr}.hero{padding-top:32px}}
+</style></head><body>
+<header><div class="wrap"><div class="logo"><span class="dot"></span>El Botón</div><a class="btn sm" href="el-boton-style-guide.pdf">Download PDF</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Style guide &middot; v1.0</div>
+    <h1>Calm surface.<br>Confident action.</h1>
+    <p class="lede">The new El Botón look: a lavender canvas, deep plum writing, and orchid buttons that are impossible to miss. Try the buttons on this page, they work.</p>
+    <div class="row"><a class="btn" href="el-boton-style-guide.pdf">Open the full PDF guide</a><a class="btn sec" href="#components">See the components</a></div>
+  </div>
+  <div class="phone" aria-label="Preview of the new home screen">
+    <div class="top">El Botón</div>
+    <div class="stage"><div class="panic" role="button" aria-label="Example panic button (preview only)" tabindex="0">HELP<small>HOLD 3 SECONDS</small></div><p>Hold to alert your circle</p></div>
+    <div class="bar"><div><div class="pill on"></div>Alert</div><div><div class="pill"></div>History</div><div><div class="pill"></div>Circles</div><div><div class="pill"></div>Settings</div></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="kicker">Color</div><h2>Three colors do the heavy lifting.</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="sw"><div class="c" style="background:#ECE0FF">Lavender Mist</div><div class="m"><b class="mono">#ECE0FF</b><br>Main background</div></div>
+    <div class="sw"><div class="c" style="background:#330252;color:#ECE0FF">Deep Plum</div><div class="m"><b class="mono">#330252</b><br>Writing, icons, borders</div></div>
+    <div class="sw"><div class="c" style="background:#F1B8FF">Orchid Pop</div><div class="m"><b class="mono">#F1B8FF</b><br>Buttons and the selected state</div></div>
+  </div>
+  <p style="margin-top:16px;color:var(--soft);max-width:760px">Orchid on lavender is only 1.3:1 contrast, so every orchid button has a 2px plum outline and a raised plum base. Plum text on lavender is 13.1:1.</p>
+</div></section>
+
+<section id="components"><div class="wrap">
+  <div class="kicker">Components</div><h2>Buttons, fields, tabs and badges.</h2>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><div class="label">Buttons</div><div class="row" style="margin:0 0 14px"><button class="btn">Continue</button><button class="btn sec">Cancel</button><button class="btn dark">Download</button></div><div class="row" style="margin:0"><button class="btn err">Delete</button><button class="btn dis">Unavailable</button></div></div>
+    <div class="card"><div class="label">Form field</div><label style="font:600 14px Inter">Display name</label><input class="input" placeholder="Maria Gonzalez" style="margin:6px 0 12px"><div class="row" style="margin:0"><span class="badge">New</span><span class="badge ok">Safe</span><span class="badge er">Failed</span></div></div>
+    <div class="card"><div class="label">Tabs</div><div class="tabs" id="tabs"><span class="tab on">Overview</span><span class="tab">Activity</span><span class="tab">Settings</span></div></div>
+    <div class="card"><div class="label">Button states</div><div class="row" style="margin:0"><span class="btn" style="padding:10px 16px;font-size:14px">Rest</span><span class="btn" style="padding:10px 16px;font-size:14px;background:var(--hover);transform:translateY(-1px)">Hover</span><span class="btn" style="padding:10px 16px;font-size:14px;background:var(--press);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)">Pressed</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="dl">
+  <div><h2>Read the full style guide</h2><p>14 pages covering color, type, spacing, every component, accessibility checks and the build plan.</p></div>
+  <a class="btn" href="el-boton-style-guide.pdf">Download the PDF</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">This page is a preview of the new design. It is not the El Botón app and does not send any alerts.</div></footer>
+<script>
+document.querySelectorAll('#tabs .tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('#tabs .tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
+</script>
+</body></html>
