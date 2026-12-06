@@ -88,9 +88,9 @@ const SecondaryButton = styled(PrimaryButton, {
 });
 
 const ErrorBanner = styled(XStack, {
-  backgroundColor: '$signalSubtle',
-  borderWidth: 1,
-  borderColor: '$signalBorder',
+  backgroundColor: '$errorSubtle',
+  borderWidth: 2,
+  borderColor: '$errorBorder',
   borderRadius: '$3',
   paddingVertical: '$3',
   paddingHorizontal: '$4',
@@ -185,8 +185,8 @@ export default function LoginScreen() {
 
               <PrimaryButton loading={loading} onPress={() => sendOtp('sms')} marginTop="$5">
                 <XStack alignItems="center" gap="$2">
-                  <Text color="white" fontWeight="700" fontSize={15}>{t('auth.sendCode')}</Text>
-                  <ChevronRight size={18} color="white" />
+                  <Text color="$textPrimary" fontWeight="700" fontSize={15}>{t('auth.sendCode')}</Text>
+                  <ChevronRight size={18} color="$textPrimary" />
                 </XStack>
               </PrimaryButton>
 
@@ -215,8 +215,8 @@ export default function LoginScreen() {
 
               <PrimaryButton loading={loading} onPress={handleVerifyOtp} marginTop="$5">
                 <XStack alignItems="center" gap="$2">
-                  <Text color="white" fontWeight="700" fontSize={15}>{t('auth.verifyAndContinue')}</Text>
-                  <ChevronRight size={18} color="white" />
+                  <Text color="$textPrimary" fontWeight="700" fontSize={15}>{t('auth.verifyAndContinue')}</Text>
+                  <ChevronRight size={18} color="$textPrimary" />
                 </XStack>
               </PrimaryButton>
 
@@ -231,7 +231,7 @@ export default function LoginScreen() {
 
           {error ? (
             <ErrorBanner>
-              <Text color="$signal" fontSize={14} fontWeight="500">{error}</Text>
+              <Text color="$error" fontSize={14} fontWeight="600">{error}</Text>
             </ErrorBanner>
           ) : null}
         </FormSection>

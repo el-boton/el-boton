@@ -24,12 +24,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#ECE0FF',
   },
   title: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#330252',
   },
   link: {
     marginTop: 15,
@@ -37,6 +37,6 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
-    color: '#cc0000',
+    color: '#5B1A8A',
   },
 });

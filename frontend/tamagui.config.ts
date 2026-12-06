@@ -3,10 +3,11 @@ import { shorthands } from '@tamagui/shorthands';
 import { createAnimations } from '@tamagui/animations-react-native';
 
 /**
- * El Boton Design System: "Deep Ink & Copper"
+ * El Boton Design System: "Lavender & Plum"
  *
- * True neutral blacks with warm copper signal color.
- * Emergency red reserved exclusively for the panic button.
+ * Lavender Mist (#ECE0FF) is the canvas, Deep Plum (#330252) is all writing,
+ * and Orchid Pop (#F1B8FF) is reserved for buttons and the selected state.
+ * See styleguide/ for the full guide.
  */
 
 const animations = createAnimations({
@@ -123,59 +124,72 @@ const tokens = createTokens({
     5: 500,
   },
   color: {
-    // === BACKGROUNDS (true neutral black) ===
-    bgDeep: '#080808',
-    bgPrimary: '#0E0E0E',
-    bgElevated: '#1A1A1A',
-    bgCard: '#212121',
-    bgCardHover: '#2A2A2A',
-    bgInput: '#141414',
-    bgOverlay: 'rgba(8, 8, 8, 0.92)',
+    // === BACKGROUNDS (Lavender Mist canvas) ===
+    bgDeep: '#ECE0FF',
+    bgPrimary: '#ECE0FF',
+    bgElevated: '#F7F1FF',
+    bgCard: '#F7F1FF',
+    bgCardHover: '#FDFAFF',
+    bgInput: '#FFFFFF',
+    bgOverlay: 'rgba(51, 2, 82, 0.55)',
 
-    // === SIGNAL COPPER (primary UI accent) ===
-    signal: '#D4734A',
-    signalBright: '#E8946C',
-    signalCore: '#C06038',
-    signalDark: '#A85A38',
-    signalMuted: '#6B3A25',
-    signalGlow: '#F0B89C',
-    signalSubtle: 'rgba(212, 115, 74, 0.10)',
-    signalBorder: 'rgba(212, 115, 74, 0.25)',
+    // === BUTTON (Orchid Pop: fills for buttons and the selected state) ===
+    // Always paired with a 2px Deep Plum border. Orchid on lavender is only
+    // 1.3:1, so the outline is what makes it visible.
+    button: '#F1B8FF',
+    buttonHover: '#E79BF7',
+    buttonPress: '#DB82EE',
+    ink: '#330252',
 
-    // === EMERGENCY RED (panic button only) ===
-    emergency: '#DC3030',
-    emergencyBright: '#EF4040',
-    emergencyDark: '#A82020',
-    emergencySubtle: 'rgba(220, 48, 48, 0.12)',
-    emergencyBorder: 'rgba(220, 48, 48, 0.25)',
+    // === ACCENT (Link Plum: icons, links, accents on lavender) ===
+    signal: '#5B1A8A',
+    signalBright: '#7A2FB0',
+    signalCore: '#4A1475',
+    signalDark: '#3F0F66',
+    signalMuted: '#CDB4EA',
+    signalGlow: '#F1B8FF',
+    signalSubtle: 'rgba(241, 184, 255, 0.35)',
+    signalBorder: 'rgba(91, 26, 138, 0.30)',
 
-    // === SAGE (success/safe states) ===
-    sage: '#5C8A6E',
-    sageBright: '#7AAE8C',
-    sageDark: '#3D6B50',
-    sageMuted: '#2A4A38',
-    sageSubtle: 'rgba(92, 138, 110, 0.12)',
+    // === EMERGENCY (no longer red: Deep Plum + Orchid carry the alert) ===
+    emergency: '#330252',
+    emergencyBright: '#5B1A8A',
+    emergencyDark: '#1F0133',
+    emergencySubtle: 'rgba(241, 184, 255, 0.55)',
+    emergencyBorder: '#330252',
 
-    // === AMBER (warning/caution) ===
-    amber: '#D4913B',
-    amberBright: '#E8A85C',
-    amberDark: '#B07828',
-    amberMuted: '#5C3D18',
-    amberSubtle: 'rgba(212, 145, 59, 0.10)',
-    warning: '#D4913B',
+    // === ERROR (form errors and destructive actions, AA on lavender) ===
+    error: '#B3261E',
+    errorSubtle: 'rgba(179, 38, 30, 0.10)',
+    errorBorder: '#B3261E',
 
-    // === TEXT (warm-toned) ===
-    textPrimary: '#E8E4E0',
-    textSecondary: '#8A8580',
-    textTertiary: '#5C5955',
-    textDisabled: '#3D3A38',
-    textInverse: '#0E0E0E',
+    // === SAGE (success/safe states, AA on lavender) ===
+    sage: '#1F6B3A',
+    sageBright: '#2E8B57',
+    sageDark: '#14502A',
+    sageMuted: '#D6F0DF',
+    sageSubtle: 'rgba(31, 107, 58, 0.12)',
 
-    // === BORDERS (neutral) ===
-    borderSubtle: '#252525',
-    borderDefault: '#383838',
-    borderStrong: '#4A4A4A',
-    borderFocus: '#D4734A',
+    // === AMBER (warning/caution, AA on lavender) ===
+    amber: '#8A5A00',
+    amberBright: '#A86F00',
+    amberDark: '#6B4500',
+    amberMuted: '#FCEBC5',
+    amberSubtle: 'rgba(138, 90, 0, 0.10)',
+    warning: '#8A5A00',
+
+    // === TEXT (Deep Plum) ===
+    textPrimary: '#330252',
+    textSecondary: '#4D2C66',
+    textTertiary: '#6B4A85',
+    textDisabled: '#9B86AE',
+    textInverse: '#ECE0FF',
+
+    // === BORDERS ===
+    borderSubtle: '#CDB4EA',
+    borderDefault: '#A98BC9',
+    borderStrong: '#6B4A85',
+    borderFocus: '#330252',
 
     // === UTILITY ===
     white: '#FFFFFF',
@@ -183,14 +197,14 @@ const tokens = createTokens({
     transparent: 'transparent',
 
     // === STATUS ===
-    statusActive: '#DC3030',
-    statusSafe: '#5C8A6E',
-    statusWarning: '#D4913B',
-    statusMuted: '#5C5955',
+    statusActive: '#330252',
+    statusSafe: '#1F6B3A',
+    statusWarning: '#8A5A00',
+    statusMuted: '#6B4A85',
   },
 });
 
-const tacticalDark = {
+const lavenderLight = {
   // Backgrounds
   background: tokens.color.bgPrimary,
   backgroundHover: tokens.color.bgElevated,
@@ -209,7 +223,7 @@ const tacticalDark = {
   // Borders
   borderColor: tokens.color.borderSubtle,
   borderColorHover: tokens.color.borderDefault,
-  borderColorFocus: tokens.color.signal,
+  borderColorFocus: tokens.color.borderFocus,
   borderColorPress: tokens.color.borderDefault,
 
   // Placeholder
@@ -229,12 +243,12 @@ const tacticalDark = {
   shadowColor: tokens.color.black,
   shadowColorHover: tokens.color.black,
   shadowColorPress: tokens.color.black,
-  shadowColorFocus: tokens.color.signal,
+  shadowColorFocus: tokens.color.ink,
 };
 
 export const config = createTamagui({
   animations,
-  defaultTheme: 'dark',
+  defaultTheme: 'light',
   shouldAddPrefersColorThemes: false,
   themeClassNameOnRoot: false,
   shorthands,
@@ -361,7 +375,7 @@ export const config = createTamagui({
   },
   tokens,
   themes: {
-    dark: tacticalDark,
+    light: lavenderLight,
   },
   media: {
     xs: { maxWidth: 660 },

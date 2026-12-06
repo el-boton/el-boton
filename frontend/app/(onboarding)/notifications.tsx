@@ -133,8 +133,8 @@ export default function NotificationsScreen() {
         <ProgressIndicator currentStep={4} totalSteps={4} />
         <PrimaryButton loading={loading} onPress={requestNotificationPermission} width="100%" marginTop="$4">
           <XStack alignItems="center" gap="$2">
-            <Text color="white" fontWeight="700" fontSize={15}>{t('onboarding.enableNotifications')}</Text>
-            <ChevronRight size={18} color="white" />
+            <Text color="$textPrimary" fontWeight="700" fontSize={15}>{t('onboarding.enableNotifications')}</Text>
+            <ChevronRight size={18} color="$textPrimary" />
           </XStack>
         </PrimaryButton>
         <Button

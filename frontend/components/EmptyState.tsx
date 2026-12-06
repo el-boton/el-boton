@@ -41,14 +41,16 @@ export function EmptyState({ icon, title, hint, actionLabel, onAction }: Props) 
       {actionLabel && onAction && (
         <Button
           marginTop="$5"
-          backgroundColor="$signal"
-          borderRadius="$3"
+          backgroundColor="$button"
+          borderColor="$ink"
+          borderWidth={2}
+          borderRadius="$4"
           height={44}
           paddingHorizontal="$5"
-          pressStyle={{ backgroundColor: '$signalDark' }}
+          pressStyle={{ backgroundColor: '$buttonPress' }}
           onPress={onAction}
         >
-          <Text color="white" fontWeight="600" fontSize={14}>{actionLabel}</Text>
+          <Text color="$textPrimary" fontWeight="600" fontSize={14}>{actionLabel}</Text>
         </Button>
       )}
     </EmptyContainer>

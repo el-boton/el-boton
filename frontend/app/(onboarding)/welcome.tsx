@@ -92,8 +92,8 @@ export default function WelcomeScreen() {
       <FooterSection>
         <PrimaryButton onPress={() => router.push('/(onboarding)/display-name')} width="100%">
           <XStack alignItems="center" gap="$2">
-            <Text color="white" fontWeight="700" fontSize={15}>{t('onboarding.getStarted')}</Text>
-            <ChevronRight size={18} color="white" />
+            <Text color="$textPrimary" fontWeight="700" fontSize={15}>{t('onboarding.getStarted')}</Text>
+            <ChevronRight size={18} color="$textPrimary" />
           </XStack>
         </PrimaryButton>
         <YStack marginTop="$4">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Linking } from 'react-native';
 import Constants from 'expo-constants';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
@@ -24,6 +24,8 @@ import {
   Pencil,
   Shield,
   Globe,
+  Palette,
+  ExternalLink,
 } from '@tamagui/lucide-icons';
 import { useTranslation } from 'react-i18next';
 import { deleteAccount } from '@/lib/api/auth';
@@ -33,6 +35,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { registerForPushNotifications, savePushToken } from '@/lib/notifications';
 import { changeLanguage, getCurrentLanguage, supportedLanguages } from '@/lib/i18n';
 import { ScreenContainer, ScreenHeader, ScreenTitle, SectionLabel } from '@/components/ScreenLayout';
+
+const STYLE_GUIDE_URL = 'https://el-boton.github.io/el-boton/';
 
 const Section = styled(YStack, {
   marginTop: '$6',
@@ -97,13 +101,16 @@ const EnabledBadge = styled(XStack, {
 });
 
 const EnableButton = styled(Button, {
-  backgroundColor: '$signal',
+  backgroundColor: '$button',
+  borderColor: '$ink',
+  borderWidth: 2,
   borderRadius: '$2',
   height: 32,
   paddingHorizontal: '$3',
 
   pressStyle: {
-    backgroundColor: '$signalDark',
+    backgroundColor: '$buttonPress',
+    borderColor: '$ink',
   },
 });
 
@@ -267,17 +274,17 @@ export default function SettingsScreen() {
                         flex={1}
                         height={40}
                         backgroundColor="$bgInput"
-                        borderColor="$borderSubtle"
-                        borderWidth={1}
+                        borderColor="$borderStrong"
+                        borderWidth={2}
                         borderRadius="$2"
                         color="$textPrimary"
                         value={displayName}
                         onChangeText={((text: string) => setDisplayName(text)) as any}
                         autoFocus
-                        focusStyle={{ borderColor: '$signal' }}
+                        focusStyle={{ borderColor: '$ink' }}
                       />
-                      <Button height={40} backgroundColor="$signal" borderRadius="$2" paddingHorizontal="$4" onPress={updateProfile}>
-                        <Text color="white" fontWeight="600">{t('common.save')}</Text>
+                      <Button height={40} backgroundColor="$button" borderColor="$ink" borderWidth={2} borderRadius="$2" paddingHorizontal="$4" pressStyle={{ backgroundColor: '$buttonPress', borderColor: '$ink' }} onPress={updateProfile}>
+                        <Text color="$textPrimary" fontWeight="600">{t('common.save')}</Text>
                       </Button>
                     </XStack>
                   ) : (
@@ -327,7 +334,7 @@ export default function SettingsScreen() {
                 </EnabledBadge>
               ) : (
                 <EnableButton onPress={requestLocation}>
-                  <Text color="white" fontSize={12} fontWeight="600">{t('common.enable')}</Text>
+                  <Text color="$textPrimary" fontSize={12} fontWeight="600">{t('common.enable')}</Text>
                 </EnableButton>
               )}
             </Row>
@@ -349,7 +356,7 @@ export default function SettingsScreen() {
                 </EnabledBadge>
               ) : (
                 <EnableButton onPress={requestNotifications}>
-                  <Text color="white" fontSize={12} fontWeight="600">{t('common.enable')}</Text>
+                  <Text color="$textPrimary" fontSize={12} fontWeight="600">{t('common.enable')}</Text>
                 </EnableButton>
               )}
             </Row>
@@ -408,6 +415,19 @@ export default function SettingsScreen() {
                 </YStack>
               </RowLeft>
               <RowValue>{`v${appVersion}`}</RowValue>
+            </Row>
+            <Separator backgroundColor="$borderSubtle" />
+            <Row onPress={() => Linking.openURL(STYLE_GUIDE_URL)} pressStyle={{ opacity: 0.7 }}>
+              <RowLeft>
+                <IconBox backgroundColor="$signalSubtle">
+                  <Palette size={20} color="$signal" />
+                </IconBox>
+                <YStack flex={1}>
+                  <RowLabel>{t('settings.styleGuide')}</RowLabel>
+                  <RowHint>{t('settings.styleGuideHint')}</RowHint>
+                </YStack>
+              </RowLeft>
+              <ExternalLink size={18} color="$textTertiary" />
             </Row>
           </Card>
         </Section>

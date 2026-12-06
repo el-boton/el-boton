@@ -65,7 +65,7 @@ function PulsingDot() {
         width: 10,
         height: 10,
         borderRadius: 5,
-        backgroundColor: '#DC3030',
+        backgroundColor: '#330252',
         marginRight: 8,
         transform: [{ scale: pulseAnim }],
       }}
@@ -235,7 +235,7 @@ export default function HistoryScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#8A8580"
+            tintColor="#6B4A85"
           />
         }
       >

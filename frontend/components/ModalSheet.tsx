@@ -46,14 +46,16 @@ export { SheetContent };
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(8, 8, 8, 0.92)',
+    backgroundColor: 'rgba(51, 2, 82, 0.55)',
     justifyContent: 'flex-end',
   },
   overlayTouchable: {
     flex: 1,
   },
   content: {
-    backgroundColor: '#1A1A1A',
+    backgroundColor: '#F7F1FF',
+    borderTopWidth: 2,
+    borderColor: '#330252',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingBottom: 20,
@@ -73,7 +75,7 @@ const styles = StyleSheet.create({
   handle: {
     width: 40,
     height: 4,
-    backgroundColor: '#383838',
+    backgroundColor: '#6B4A85',
     borderRadius: 2,
     alignSelf: 'center',
   },

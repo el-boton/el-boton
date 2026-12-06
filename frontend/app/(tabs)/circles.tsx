@@ -293,7 +293,7 @@ export default function CirclesScreen() {
         paddingHorizontal="$6"
         paddingTop="$5"
         contentContainerStyle={{ flexGrow: 1 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#8A8580" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#6B4A85" />}
       >
         {loading ? (
           <YStack padding="$8" alignItems="center">
@@ -334,12 +334,14 @@ export default function CirclesScreen() {
       {/* Action Buttons */}
       <XStack padding="$5" gap="$3" borderTopWidth={1} borderTopColor="$borderSubtle" backgroundColor="$bgDeep">
         <ActionButton
-          backgroundColor="$signal"
-          pressStyle={{ backgroundColor: '$signalDark', scale: 0.98 }}
+          backgroundColor="$button"
+          borderColor="$ink"
+          borderWidth={2}
+          pressStyle={{ backgroundColor: '$buttonPress', borderColor: '$ink', scale: 0.98 }}
           onPress={() => setShowCreate(true)}
         >
-          <Plus size={18} color="white" />
-          <Text color="white" fontWeight="600" marginLeft="$2">{t('common.create')}</Text>
+          <Plus size={18} color="$textPrimary" />
+          <Text color="$textPrimary" fontWeight="600" marginLeft="$2">{t('common.create')}</Text>
         </ActionButton>
         <ActionButton
           backgroundColor="$bgCard"
@@ -369,8 +371,8 @@ export default function CirclesScreen() {
           <Button flex={1} height={48} backgroundColor="$bgCard" borderRadius="$3" onPress={() => setShowCreate(false)}>
             <Text color="$textTertiary">{t('common.cancel')}</Text>
           </Button>
-          <Button flex={1} height={48} backgroundColor="$signal" borderRadius="$3" pressStyle={{ backgroundColor: '$signalDark' }} onPress={createCircle}>
-            <Text color="white" fontWeight="600">{t('common.create')}</Text>
+          <Button flex={1} height={48} backgroundColor="$button" borderColor="$ink" borderWidth={2} borderRadius="$3" pressStyle={{ backgroundColor: '$buttonPress', borderColor: '$ink' }} onPress={createCircle}>
+            <Text color="$textPrimary" fontWeight="600">{t('common.create')}</Text>
           </Button>
         </XStack>
       </ModalSheet>
@@ -393,8 +395,8 @@ export default function CirclesScreen() {
           <Button flex={1} height={48} backgroundColor="$bgCard" borderRadius="$3" onPress={() => setShowJoin(false)}>
             <Text color="$textTertiary">{t('common.cancel')}</Text>
           </Button>
-          <Button flex={1} height={48} backgroundColor="$signal" borderRadius="$3" pressStyle={{ backgroundColor: '$signalDark' }} onPress={joinCircle}>
-            <Text color="white" fontWeight="600">{t('common.join')}</Text>
+          <Button flex={1} height={48} backgroundColor="$button" borderColor="$ink" borderWidth={2} borderRadius="$3" pressStyle={{ backgroundColor: '$buttonPress', borderColor: '$ink' }} onPress={joinCircle}>
+            <Text color="$textPrimary" fontWeight="600">{t('common.join')}</Text>
           </Button>
         </XStack>
       </ModalSheet>
@@ -530,6 +532,8 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#232323',
+    backgroundColor: '#F7F1FF',
+    borderWidth: 2,
+    borderColor: '#330252',
   },
 });

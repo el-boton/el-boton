@@ -55,22 +55,22 @@ type ResponseWithProfile = AlertResponse & {
   responder: { display_name: string | null };
 };
 
-// Deep Ink & Copper tokens
+// Lavender & Plum tokens
 const c = {
-  bgDeep: '#080808',
-  bgPrimary: '#0E0E0E',
-  bgElevated: '#1A1A1A',
-  bgCard: '#212121',
-  emergency: '#DC3030',
-  emergencyDark: '#A82020',
-  sage: '#5C8A6E',
-  sageBright: '#7AAE8C',
-  amber: '#D4913B',
-  signal: '#D4734A',
-  textPrimary: '#E8E4E0',
-  textSecondary: '#8A8580',
-  textMuted: '#5C5955',
-  border: '#252525',
+  bgDeep: '#ECE0FF',
+  bgPrimary: '#ECE0FF',
+  bgElevated: '#F7F1FF',
+  bgCard: '#FDFAFF',
+  emergency: '#330252',
+  emergencyDark: '#1F0133',
+  sage: '#1F6B3A',
+  sageBright: '#2E8B57',
+  amber: '#8A5A00',
+  signal: '#5B1A8A',
+  textPrimary: '#330252',
+  textSecondary: '#4D2C66',
+  textMuted: '#6B4A85',
+  border: '#CDB4EA',
 };
 
 type TabType = 'responders' | 'messages';
@@ -426,9 +426,9 @@ export default function AlertScreen() {
             </YStack>
           ) : (
             <YStack gap="$3" width="100%">
-              <Button width="100%" height={56} bg={c.emergency} borderRadius={14} pressStyle={{ opacity: 0.9 }} onPress={() => handleRespond('acknowledged')}>
-                <Eye size={20} color="#FFF" />
-                <Text color="#FFF" fontWeight="700" fontSize={15} ml="$2">{t('alert.iSeeThis')}</Text>
+              <Button width="100%" height={56} bg="#F1B8FF" borderColor="#330252" borderWidth={2} borderRadius={14} pressStyle={{ backgroundColor: '#DB82EE', borderColor: '#330252' }} onPress={() => handleRespond('acknowledged')}>
+                <Eye size={20} color="#330252" />
+                <Text color="#330252" fontWeight="700" fontSize={15} ml="$2">{t('alert.iSeeThis')}</Text>
               </Button>
               <XStack gap="$3" width="100%">
                 <Button flex={1} height={48} bg={c.amber} borderRadius={12} pressStyle={{ opacity: 0.9 }} onPress={() => handleRespond('en_route')}>
@@ -535,7 +535,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: 'rgba(220, 48, 48, 0.3)',
+    backgroundColor: 'rgba(51, 2, 82, 0.3)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -569,7 +569,7 @@ const styles = StyleSheet.create({
     marginLeft: 6,
   },
   expandIndicator: {
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(247, 241, 255, 0.92)',
     padding: 6,
     borderRadius: 8,
   },
@@ -590,14 +590,14 @@ const styles = StyleSheet.create({
   expandedBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(92, 138, 110, 0.1)',
+    backgroundColor: 'rgba(31, 107, 58, 0.1)',
     marginHorizontal: 12,
     marginBottom: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: 'rgba(92, 138, 110, 0.3)',
+    borderColor: 'rgba(31, 107, 58, 0.3)',
   },
   expandedText: {
     color: c.sage,
@@ -692,7 +692,7 @@ const styles = StyleSheet.create({
     maxWidth: '85%',
   },
   messageBubbleOwn: {
-    backgroundColor: 'rgba(212, 115, 74, 0.15)',
+    backgroundColor: 'rgba(241, 184, 255, 0.6)',
     borderTopLeftRadius: 14,
     borderTopRightRadius: 4,
   },

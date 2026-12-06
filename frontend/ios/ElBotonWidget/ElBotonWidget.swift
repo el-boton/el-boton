@@ -1,6 +1,12 @@
 import WidgetKit
 import SwiftUI
 
+// Lavender & Plum brand colors
+private let botonPlum = Color(red: 0.2, green: 0.008, blue: 0.322)
+private let botonOrchid = Color(red: 0.945, green: 0.722, blue: 1.0)
+private let botonOrchidDeep = Color(red: 0.906, green: 0.608, blue: 0.969)
+
+
 struct ElBotonWidget: Widget {
     let kind: String = "ElBotonWidget"
 
@@ -73,7 +79,7 @@ struct ElBotonWidgetEntryView: View {
                         .fill(
                             RadialGradient(
                                 gradient: Gradient(colors: [
-                                    Color.red.opacity(0.3),
+                                    botonOrchidDeep.opacity(0.5),
                                     Color.clear
                                 ]),
                                 center: .center,
@@ -86,8 +92,8 @@ struct ElBotonWidgetEntryView: View {
                         .fill(
                             RadialGradient(
                                 gradient: Gradient(colors: [
-                                    Color(red: 0.9, green: 0.2, blue: 0.2),
-                                    Color(red: 0.7, green: 0.1, blue: 0.1)
+                                    botonOrchid,
+                                    botonOrchidDeep
                                 ]),
                                 center: .center,
                                 startRadius: 0,
@@ -95,24 +101,24 @@ struct ElBotonWidgetEntryView: View {
                             )
                         )
                         .frame(width: 90, height: 90)
-                        .shadow(color: Color.red.opacity(0.5), radius: 8, x: 0, y: 4)
+                        .shadow(color: botonPlum.opacity(0.3), radius: 8, x: 0, y: 4)
 
                     Circle()
-                        .stroke(Color.white.opacity(0.2), lineWidth: 2)
-                        .frame(width: 85, height: 85)
+                        .stroke(botonPlum, lineWidth: 3)
+                        .frame(width: 88, height: 88)
 
                     VStack(spacing: 2) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(botonPlum)
 
                         Text("HELP")
                             .font(.system(size: 14, weight: .black))
-                            .foregroundColor(.white)
+                            .foregroundColor(botonPlum)
 
                         Text("Hold 3s")
                             .font(.system(size: 9, weight: .medium))
-                            .foregroundColor(.white.opacity(0.8))
+                            .foregroundColor(botonPlum.opacity(0.85))
                     }
                 }
             } else {
@@ -139,11 +145,11 @@ struct ElBotonWidgetEntryView: View {
             AccessoryWidgetBackground()
 
             Circle()
-                .fill(entry.isAuthenticated ? Color.red : Color.gray.opacity(0.45))
+                .fill(entry.isAuthenticated ? botonOrchid : Color.gray.opacity(0.45))
                 .overlay(
                     Image(systemName: entry.isAuthenticated ? "exclamationmark.triangle.fill" : "lock.fill")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(botonPlum)
                 )
                 .padding(8)
         }
@@ -153,12 +159,12 @@ struct ElBotonWidgetEntryView: View {
         HStack(spacing: 10) {
             ZStack {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(entry.isAuthenticated ? Color.red : Color.gray.opacity(0.35))
+                    .fill(entry.isAuthenticated ? botonOrchid : Color.gray.opacity(0.35))
                     .frame(width: 34, height: 34)
 
                 Image(systemName: entry.isAuthenticated ? "exclamationmark.triangle.fill" : "lock.fill")
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(botonPlum)
             }
 
             VStack(alignment: .leading, spacing: 2) {

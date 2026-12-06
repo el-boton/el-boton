@@ -16,26 +16,27 @@ const HOLD_DURATION = 3000;
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const BUTTON_SIZE = Math.min(SCREEN_WIDTH * 0.52, 220);
 
-// Emergency red tokens — the button stays red
+// Lavender & Plum tokens. The panic button is now Orchid Pop with a Deep Plum
+// outline (it is the one big orchid element on the home screen).
 const colors = {
-  bgPrimary: '#080808',
+  bgPrimary: '#ECE0FF',
 
-  ready: '#DC3030',
-  readyDark: '#A82020',
-  confirmed: '#5C8A6E',
-  confirmedBright: '#7AAE8C',
+  ready: '#F1B8FF',
+  readyDark: '#E79BF7',
+  confirmed: '#1F6B3A',
+  confirmedBright: '#2E8B57',
 
-  glow: '#EF4040',
+  glow: '#5B1A8A',
 
-  ring: 'rgba(220, 48, 48, 0.15)',
-  ringActive: 'rgba(220, 48, 48, 0.4)',
+  ring: 'rgba(91, 26, 138, 0.15)',
+  ringActive: 'rgba(51, 2, 82, 0.45)',
 
-  textPrimary: '#FFFFFF',
-  textSecondary: '#8A8580',
-  textMuted: '#5C5955',
+  textPrimary: '#330252',
+  textSecondary: '#4D2C66',
+  textMuted: '#6B4A85',
 
-  border: 'rgba(255, 255, 255, 0.08)',
-  borderActive: 'rgba(220, 48, 48, 0.3)',
+  border: 'rgba(51, 2, 82, 0.15)',
+  borderActive: 'rgba(51, 2, 82, 0.4)',
 };
 
 const STAGES = [
@@ -242,13 +243,12 @@ export function BigRedButton({ onActivate, disabled }: Props) {
   const stage = STAGES[currentStage];
 
   const getButtonColors = (): [string, string] => {
-    if (disabled) return ['#3D3A38', '#252525'];
+    if (disabled) return ['#E3D6F5', '#D5C3EC'];
     if (isActivated) return [colors.confirmedBright, colors.confirmed];
     if (!isHolding) return [colors.ready, colors.readyDark];
-    if (progress < 0.33) return ['#DC3030', '#A82020'];
-    if (progress < 0.66) return ['#D45030', '#A83820'];
-    if (progress < 0.95) return ['#D4913B', '#B07828'];
-    return [colors.confirmedBright, colors.confirmed];
+    if (progress < 0.33) return ['#F1B8FF', '#E79BF7'];
+    if (progress < 0.66) return ['#E79BF7', '#DB82EE'];
+    return ['#DB82EE', '#D06BE8'];
   };
 
   const RING_GAP = 24;
@@ -265,10 +265,10 @@ export function BigRedButton({ onActivate, disabled }: Props) {
             opacity: glowAnim,
             transform: [{ scale: isActivated ? 1.5 : isHolding ? 1.3 : breatheAnim }],
             backgroundColor: isActivated
-              ? 'rgba(92, 138, 110, 0.12)'
+              ? 'rgba(31, 107, 58, 0.5)'
               : isHolding && progress > 0.66
-              ? 'rgba(212, 145, 59, 0.10)'
-              : 'rgba(220, 48, 48, 0.08)',
+              ? 'rgba(138, 90, 0, 0.4)'
+              : 'rgba(91, 26, 138, 0.45)',
           },
         ]}
       />
@@ -287,7 +287,7 @@ export function BigRedButton({ onActivate, disabled }: Props) {
             cx={RING_SIZE / 2}
             cy={RING_SIZE / 2}
             r={(RING_SIZE - 8) / 2}
-            stroke={isActivated ? 'rgba(92, 138, 110, 0.3)' : colors.border}
+            stroke={isActivated ? 'rgba(31, 107, 58, 0.3)' : colors.border}
             strokeWidth={3}
             fill="transparent"
           />
@@ -296,7 +296,7 @@ export function BigRedButton({ onActivate, disabled }: Props) {
               cx={RING_SIZE / 2}
               cy={RING_SIZE / 2}
               r={(RING_SIZE - 8) / 2}
-              stroke={isActivated ? colors.confirmed : progress > 0.66 ? '#D4913B' : colors.glow}
+              stroke={isActivated ? colors.confirmed : progress > 0.66 ? '#8A5A00' : colors.glow}
               strokeWidth={4}
               fill="transparent"
               strokeDasharray={`${(isActivated ? 1 : progress) * Math.PI * (RING_SIZE - 8)} ${Math.PI * (RING_SIZE - 8)}`}
@@ -313,7 +313,7 @@ export function BigRedButton({ onActivate, disabled }: Props) {
           styles.buttonOuter,
           {
             transform: [{ scale: Animated.multiply(scaleAnim, isHolding || isActivated ? 1 : breatheAnim) }],
-            shadowColor: isActivated ? colors.confirmed : colors.ready,
+            shadowColor: isActivated ? colors.confirmed : colors.textPrimary,
           },
         ]}
       >
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   },
   screenFlash: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F1B8FF',
     zIndex: 100,
   },
   ambientGlow: {
@@ -416,9 +416,9 @@ const styles = StyleSheet.create({
     width: BUTTON_SIZE,
     height: BUTTON_SIZE,
     borderRadius: BUTTON_SIZE / 2,
-    shadowColor: colors.ready,
+    shadowColor: colors.textPrimary,
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.5,
+    shadowOpacity: 0.3,
     shadowRadius: 24,
     elevation: 16,
   },
@@ -432,13 +432,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
+    borderWidth: 4,
+    borderColor: '#330252',
   },
   innerPulseGlow: {
     position: 'absolute',
     width: '70%',
     height: '70%',
     borderRadius: BUTTON_SIZE * 0.35,
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: 'rgba(255, 255, 255, 0.45)',
   },
   content: {
     alignItems: 'center',
@@ -449,12 +451,12 @@ const styles = StyleSheet.create({
     fontSize: 36,
     fontWeight: '800',
     letterSpacing: 6,
-    textShadowColor: 'rgba(0, 0, 0, 0.3)',
+    textShadowColor: 'transparent',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
   subLabel: {
-    color: 'rgba(255, 255, 255, 0.8)',
+    color: 'rgba(51, 2, 82, 0.85)',
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 2,
@@ -464,7 +466,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     fontSize: 72,
     fontWeight: '200',
-    textShadowColor: 'rgba(0, 0, 0, 0.3)',
+    textShadowColor: 'transparent',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
@@ -477,7 +479,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    backgroundColor: 'rgba(51, 2, 82, 0.25)',
   },
   stageDotActive: {
     backgroundColor: colors.textPrimary,
@@ -493,7 +495,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   messageHighlight: {
-    color: '#D4913B',
+    color: '#8A5A00',
   },
   messageSuccess: {
     color: colors.confirmed,
@@ -515,15 +517,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   checkmark: {
-    color: colors.textPrimary,
+    color: '#FFFFFF',
     fontSize: 64,
     fontWeight: '300',
-    textShadowColor: 'rgba(0, 0, 0, 0.3)',
+    textShadowColor: 'transparent',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
   sentLabel: {
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
     letterSpacing: 4,
