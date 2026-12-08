@@ -104,15 +104,25 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Real release key. Path and passwords come from ~/.gradle/gradle.properties
+        // (ELBOTON_RELEASE_*), never from the repo. Without them the release APK is
+        // left unsigned rather than silently signed with the public debug key, which
+        // Zapstore rejects and which would break updates for installed users.
+        if (project.hasProperty('ELBOTON_RELEASE_STORE_FILE')) {
+            release {
+                storeFile file(ELBOTON_RELEASE_STORE_FILE)
+                storePassword ELBOTON_RELEASE_STORE_PASSWORD
+                keyAlias ELBOTON_RELEASE_KEY_ALIAS
+                keyPassword ELBOTON_RELEASE_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.findByName('release')
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
